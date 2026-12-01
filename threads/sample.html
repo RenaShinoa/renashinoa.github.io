@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>NameHere | RP Tracker</title>
+        <title>Shinoa | RP Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!--Styles-->
@@ -215,7 +215,7 @@
 
 <script>
     //set overall variables
-    let siteName = 'idgaff';
+    let siteName = 'site name lowercase';
     const typeSearch = `#quicksearch`;
     const blockTitle = `.thread--title`;
     const visible = `is-visible`;
@@ -228,10 +228,10 @@
     //set class variables
     let $container = $('#threads--rows');
 
-    fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+    fetch(fetchURL('Threads'))
     .then((response) => response.json())
     .then((threadData) => {
-        fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+        fetch(fetchURL('Sites'))
         .then((response) => response.json())
         .then((siteData) => {
             let siteObject = siteName !== 'all' ? siteData.filter(item => item.Site === siteName) : siteData;
