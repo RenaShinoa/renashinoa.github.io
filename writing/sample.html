@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>NameHere | RP Tracker</title>
+        <title>Shinoa | RP Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!--Styles-->
@@ -201,15 +201,15 @@
     <div class="records--list"><div class="records--spinner"><i class="fa-solid fa-cog fa-spin"></i></div></div>
 </div>
 <script>
-    let siteName = 'idgaff';
+    let siteName = 'site name lowercase';
     let siteObject, staticThreads, staticRecords;
 
-    fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+    fetch(fetchURL('Sites'))
     .then((response) => response.json())
     .then((siteData) => {
         siteObject = siteName !== 'all' ? siteData.filter(item => item.Site === siteName) : siteData;
 
-        fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+        fetch(fetchURL('Threads'))
         .then((response) => response.json())
         .then((threadData) => {
             if(siteObject.length === 1) {
@@ -218,7 +218,7 @@
                 staticThreads = [...threadData];
             }
 
-            fetch(`https://opensheet.elk.sh/${sheetID}/Writing`)
+            fetch(fetchURL('Writing'))
             .then((response) => response.json())
             .then((recordsData) => {
                 let filteredRecords = [];
