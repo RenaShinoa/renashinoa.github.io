@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>NameHere | RP Tracker</title>
+        <title>Shinoa | RP Tracker</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!--Styles-->
@@ -111,10 +111,10 @@
                         <canvas id="all"></canvas>
                     </div>
                     <script>
-                        fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+                        fetch(fetchURL('Threads'))
                         .then((response) => response.json())
                         .then((threadData) => {
-                            fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+                            fetch(fetchURL('Sites'))
                             .then((response) => response.json())
                             .then((siteData) => {
                                 //set overall variables
@@ -143,10 +143,10 @@
                         <canvas id="idgaff"></canvas>
                     </div>
                     <script>
-                        fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+                        fetch(fetchURL('Threads'))
                         .then((response) => response.json())
                         .then((threadData) => {
-                            fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+                            fetch(fetchURL('Sites'))
                             .then((response) => response.json())
                             .then((siteData) => {
                                 //set overall variables
@@ -176,10 +176,10 @@
                         <canvas id="dp"></canvas>
                     </div>
                     <script>
-                        fetch(`https://opensheet.elk.sh/${sheetID}/Threads`)
+                        fetch(fetchURL('Threads'))
                         .then((response) => response.json())
                         .then((threadData) => {
-                            fetch(`https://opensheet.elk.sh/${sheetID}/Sites`)
+                            fetch(fetchURL('Sites'))
                             .then((response) => response.json())
                             .then((siteData) => {
                                 //set overall variables
